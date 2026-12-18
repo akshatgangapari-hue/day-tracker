@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D10">
+    <title>My Habits | Day Tracker</title>
+
+    <link rel="stylesheet" href="habits.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <p class="greeting">DAY TRACKER</p>
+                <h1>My Habits</h1>
+                <p class="subtitle">
+                    Small actions. Consistent progress.
+                </p>
+            </div>
+
+            <button class="back-button" id="backButton">
+                ←
+            </button>
+        </header>
+
+        <!-- Month Navigation -->
+        <section class="month-section">
+            <button id="prevMonth" class="month-arrow">‹</button>
+
+            <h2 id="monthTitle">November 2026</h2>
+
+            <button id="nextMonth" class="month-arrow">›</button>
+        </section>
+
+        <!-- Monthly Overview -->
+        <section class="overview-card">
+            <div class="overview-heading">
+                <div>
+                    <p class="muted">Monthly overview</p>
+                    <h2>Your progress</h2>
+                </div>
+
+                <span class="overview-icon">✦</span>
+            </div>
+
+            <div class="overview-stats">
+                <div>
+                    <h3 id="totalHabits">0</h3>
+                    <p>Habits</p>
+                </div>
+
+                <div>
+                    <h3 id="completedCount">0</h3>
+                    <p>Completed</p>
+                </div>
+
+                <div>
+                    <h3 id="overallProgress">—</h3>
+                    <p>Progress</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habits Section -->
+        <section class="habits-section">
+
+            
+<div class="section-heading">
+    <div>
+        <h2>Your habits</h2>
+        <p class="muted">One day at a time.</p>
+    </div>
+
+    <div class="section-actions">
+        <button id="categoryButton" class="text-button">
+            Categories
+        </button>
+
+        <button id="archiveButton" class="text-button">
+            Archived
+        </button>
+    </div>
+</div>
+
+
+            <div id="habitsContainer">
+
+                <!-- Habit cards will appear here -->
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">✧</div>
+
+                    <h3>Start with one habit</h3>
+
+                    <p>
+                        Create a habit and begin tracking
+                        your progress.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Add Habit Button -->
+        <button class="add-habit-button" id="addHabitButton">
+            <span>＋</span>
+            Add New Habit
+        </button>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="habits.js"></script>
+<a href="../Settings/settings.html" style="
+    display: block;
+    margin: 15px auto;
+    padding: 14px;
+    background: #121E23;
+    color: #36CFC9;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #26383E;
+    border-radius: 14px;
+    max-width: 400px;
+">
+    ⚙ Settings
+</a>
+</body>
+</html>

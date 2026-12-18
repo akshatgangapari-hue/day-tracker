@@ -1,0 +1,689 @@
+
+/* =================================
+   DAY TRACKER - HABIT TRACKER
+   Dark Charcoal + Teal Theme
+================================= */
+
+:root {
+    --bg: #080D10;
+    --card: #121E23;
+    --card-light: #19282E;
+    --border: #26383E;
+
+    --text: #F4FAFC;
+    --muted: #91A3AA;
+
+    --accent: #36CFC9;
+    --accent-light: #54D6D0;
+
+    --danger: #FF6B75;
+
+    --radius: 20px;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 22px 16px 110px;
+}
+
+/* MAIN APP */
+
+.app {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.greeting {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.back-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* MONTH NAVIGATION */
+
+.month-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 5px;
+}
+
+.month-section h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.month-arrow {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--accent);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* OVERVIEW CARD */
+
+.overview-card {
+    background: linear-gradient(
+        145deg,
+        #17282D,
+        #101A1F
+    );
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 32px;
+}
+
+.overview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.overview-heading h2 {
+    font-size: 19px;
+    margin-top: 6px;
+}
+
+.overview-icon {
+    color: var(--accent);
+    font-size: 27px;
+}
+
+.overview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 26px;
+    gap: 10px;
+}
+
+.overview-stats div {
+    background: rgba(255,255,255,0.035);
+    padding: 13px 8px;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.overview-stats h3 {
+    color: var(--accent-light);
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.overview-stats p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* HABITS SECTION */
+
+.habits-section {
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.text-button {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    background: var(--card);
+    border: 1px dashed #34474E;
+    border-radius: var(--radius);
+    padding: 38px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #193536;
+    color: var(--accent);
+    font-size: 29px;
+}
+
+.empty-state h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+/* ADD HABIT BUTTON */
+
+.add-habit-button {
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    border-radius: 16px;
+    background: var(--accent);
+    color: #071416;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    transition: 0.2s ease;
+}
+
+.add-habit-button span {
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.add-habit-button:active {
+    transform: scale(0.98);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 360px) {
+    body {
+        padding: 18px 12px 100px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .overview-card {
+        padding: 17px;
+    }
+
+    .overview-stats h3 {
+        font-size: 19px;
+    }
+}
+
+
+/* =====================================
+   INTERACTIVE HABIT TRACKER COMPONENTS
+===================================== */
+
+/* HABIT CARDS */
+
+.habit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 17px;
+    margin-bottom: 18px;
+}
+
+.habit-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.habit-card-heading h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.habit-category {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.habit-percentage {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.habit-progress-track {
+    height: 6px;
+    background: var(--card-light);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0 11px;
+}
+
+.habit-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.habit-stats {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.habit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.habit-actions button {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* MONTHLY CALENDAR */
+
+.habit-calendar {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 10px;
+}
+
+.calendar-weekdays span {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.calendar-days {
+    row-gap: 9px;
+}
+
+.calendar-day,
+.calendar-empty {
+    width: 100%;
+    aspect-ratio: 1;
+    min-width: 0;
+}
+
+.calendar-day {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--card-light);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.calendar-day:active:not(:disabled) {
+    transform: scale(0.92);
+}
+
+.status-completed {
+    background: #153C3A;
+    color: var(--accent-light);
+}
+
+.status-missed {
+    background: #48272C;
+    color: #FF8790;
+}
+
+.status-empty {
+    background: var(--card-light);
+    color: var(--muted);
+    border-color: var(--border);
+}
+
+.calendar-day.date-disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.calendar-day:disabled {
+    pointer-events: none;
+}
+
+/* POPUP OVERLAY */
+
+.habit-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+/* FORM MODAL */
+
+.habit-modal {
+    width: 100%;
+    max-width: 430px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 23px;
+    animation: modalAppear 0.2s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.modal-heading h2 {
+    font-size: 20px;
+}
+
+.close-modal {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 10px;
+    background: var(--card-light);
+    color: var(--text);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+#habitForm {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+#habitForm > label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 7px;
+}
+
+#habitForm input[type="text"],
+#habitForm select,
+#habitForm textarea {
+    width: 100%;
+    padding: 13px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#habitForm input:focus,
+#habitForm select:focus,
+#habitForm textarea:focus {
+    border-color: var(--accent);
+}
+
+#habitForm textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+#habitForm select {
+    color-scheme: dark;
+}
+
+/* WEEKDAY PICKER */
+
+.weekday-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 5px 0;
+}
+
+.weekday-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.weekday-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.weekday-option span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 43px;
+    height: 38px;
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.weekday-option input:checked + span {
+    background: #153C3A;
+    border-color: var(--accent);
+    color: var(--accent-light);
+}
+
+/* SAVE BUTTON */
+
+.save-habit-button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 13px;
+    background: var(--accent);
+    color: #071416;
+    border: none;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* STATUS MENU */
+
+.status-menu {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    margin-top: 9px;
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    animation: modalAppear 0.15s ease;
+}
+
+.status-menu button {
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.status-menu button:active {
+    background: var(--card);
+}
+
+/* ARCHIVE */
+
+.archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.archive-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 13px;
+    background: var(--card-light);
+    border-radius: 12px;
+}
+
+.archive-item div {
+    flex: 1;
+    min-width: 100px;
+}
+
+.archive-item strong {
+    font-size: 13px;
+}
+
+.archive-item p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.archive-item button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.archive-item button[data-delete] {
+    color: var(--danger);
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 360px) {
+    .habit-card {
+        padding: 13px;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        font-size: 10px;
+        border-radius: 8px;
+    }
+
+    .weekday-option span {
+        width: 39px;
+    }
+}

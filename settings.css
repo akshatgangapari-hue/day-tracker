@@ -1,0 +1,192 @@
+:root {
+    --bg: #080D10;
+    --card: #121E23;
+    --card-light: #19282E;
+    --border: #26383E;
+    --text: #F4FAFC;
+    --muted: #91A3AA;
+    --accent: #36CFC9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.settings-container {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+/* HEADER */
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 38px;
+}
+
+.back-button {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.settings-header h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.settings-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* SECTIONS */
+
+.settings-section {
+    margin-bottom: 30px;
+}
+
+.settings-section h2 {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 13px;
+    font-weight: 600;
+}
+
+.settings-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
+}
+
+/* SETTINGS OPTIONS */
+
+.settings-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px 16px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.settings-option:active {
+    background: var(--card-light);
+}
+
+.option-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(54, 207, 201, 0.12);
+    color: var(--accent);
+    font-size: 25px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.option-content strong {
+    font-size: 14px;
+}
+
+.option-content small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.arrow {
+    color: var(--muted);
+    font-size: 25px;
+}
+
+.option-divider {
+    height: 1px;
+    background: var(--border);
+    margin-left: 72px;
+}
+
+/* ABOUT */
+
+.about-card {
+    padding: 5px 17px;
+}
+
+.about-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    font-size: 13px;
+}
+
+.about-row + .about-row {
+    border-top: 1px solid var(--border);
+}
+
+.about-row span {
+    color: var(--muted);
+}
+
+.about-row strong {
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+.settings-footer {
+    text-align: center;
+    margin-top: 65px;
+    padding-bottom: 25px;
+}
+
+.settings-footer p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.settings-footer small {
+    color: #52636A;
+    font-size: 11px;
+}
+
+/* INTERACTION */
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}

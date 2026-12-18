@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Day Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+    <main class="app">
+
+        <!-- HEADER -->
+        <header>
+            <p class="greeting">Stay Consistent</p>
+
+            <h1>Make your day count.</h1>
+
+            <p class="subtitle">
+                Choose yourself. Take control of your day.
+            </p>
+        </header>
+
+
+        <!-- PROGRESS -->
+        <section class="progress-card">
+
+            <div class="progress-info">
+                <span>Today's progress</span>
+                <strong>0%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+
+        </section>
+
+
+        <!-- TASKS -->
+        <section class="tasks">
+
+            <div class="section-title">
+                <h2>Today's Tasks</h2>
+                <span>0/0</span>
+            </div>
+
+            <!-- Tasks will appear here automatically -->
+
+        </section>
+
+
+        <!-- ADD TASK BUTTON -->
+        <button class="add-task" id="addTaskButton">
+            + Add Task
+        </button>
+
+    </main>
+
+
+    <!-- ADD / EDIT TASK MODAL -->
+    <div class="task-modal" id="taskModal">
+
+        <div class="task-modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">Add Task</h2>
+
+                <button
+                    class="close-modal"
+                    id="closeModal"
+                    type="button">
+                    ×
+                </button>
+
+            </div>
+
+            <label for="taskName">Task name</label>
+
+            <input
+                type="text"
+                id="taskName"
+                placeholder="What do you want to do?">
+
+            <label for="taskTime">Time</label>
+
+            <input
+                type="time"
+                id="taskTime">
+
+            <label for="taskCategory">Category</label>
+
+            <select id="taskCategory">
+
+                <option value="Study">Study</option>
+                <option value="Skills">Skills</option>
+                <option value="Health">Health</option>
+                <option value="Personal">Personal</option>
+
+            </select>
+
+            <button
+                class="confirm-task"
+                id="confirmTask"
+                type="button">
+                Add Task
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- TASK ACTION MENU -->
+    <div class="action-menu-overlay" id="actionMenuOverlay">
+
+        <div class="action-menu">
+
+            <div class="action-menu-header">
+                <h3>Task Options</h3>
+
+                <button
+                    class="close-action-menu"
+                    id="closeActionMenu"
+                    type="button">
+                    ×
+                </button>
+            </div>
+
+            <button
+                class="action-option"
+                id="editTaskButton"
+                type="button">
+
+                <span>✎</span>
+                Edit Task
+
+            </button>
+
+            <button
+                class="action-option delete-option"
+                id="deleteTaskButton"
+                type="button">
+
+                <span>⌫</span>
+                Delete Task
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE CONFIRMATION -->
+    <div class="delete-modal" id="deleteModal">
+
+        <div class="delete-modal-content">
+
+            <div class="delete-icon">!</div>
+
+            <h2>Delete this task?</h2>
+
+            <p>
+                This task will be permanently removed.
+            </p>
+
+            <div class="delete-buttons">
+
+                <button
+                    id="cancelDelete"
+                    type="button">
+                    Cancel
+                </button>
+
+                <button
+                    id="confirmDelete"
+                    type="button">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+<a href="Habits/habits.html" style="
+    display: block;
+    margin: 20px auto;
+    padding: 15px;
+    background: #36CFC9;
+    color: #080D10;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 14px;
+    max-width: 400px;
+">
+     Open Habit Tracker
+</a>
+<body>
+ <a href="Settings/settings.html"style="
+    display: block;
+    margin: 15px auto;
+    padding: 14px;
+    background: #121E23;
+    color: #36CFC9;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #26383E;
+    border-radius: 14px;
+    max-width: 400px;
+">
+    ⚙ Settings
+ </a> 
+  
+</body>
+</html>
+
+
+
+      

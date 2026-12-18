@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | Day Tracker</title>
+
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+
+    <div class="settings-container">
+
+        <!-- HEADER -->
+        <header class="settings-header">
+            <button id="backButton" class="back-button">
+                ←
+            </button>
+
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your app and data.</p>
+            </div>
+        </header>
+
+
+        <!-- DATA & STORAGE -->
+        <section class="settings-section">
+
+            <h2>Data & Storage</h2>
+
+            <div class="settings-card">
+
+                <button class="settings-option" id="exportButton">
+                    <span class="option-icon">↓</span>
+
+                    <span class="option-content">
+                        <strong>Export Backup</strong>
+                        <small>Save your data safely to a file.</small>
+                    </span>
+
+                    <span class="arrow">›</span>
+                </button>
+
+
+                <div class="option-divider"></div>
+
+                <button class="settings-option" id="restoreButton">
+                    <span class="option-icon">↑</span>
+
+                    <span class="option-content">
+                        <strong>Restore Backup</strong>
+                        <small>Recover data from a backup file.</small>
+                    </span>
+
+                    <span class="arrow">›</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="settings-section">
+
+            <h2>About</h2>
+
+            <div class="settings-card about-card">
+
+                <div class="about-row">
+                    <span>App Name</span>
+                    <strong>Day Tracker</strong>
+                </div>
+
+                <div class="about-row">
+                    <span>Version</span>
+                    <strong>1.0.0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="settings-footer">
+            <p>Choose yourself. Take control of your day.</p>
+            <small>Day Tracker © 2026</small>
+        </footer>
+
+    </div>
+
+    <script src="settings.js"></script>
+
+</body>
+</html>
