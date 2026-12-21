@@ -1,0 +1,12 @@
+
+{
+  "name": "Day Tracker",
+  "short_name": "Day Tracker",
+  "description": "Track your daily habits and monthly progress.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080D10",
+  "theme_color": "#36CFC9"
+}
