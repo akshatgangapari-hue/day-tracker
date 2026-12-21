@@ -578,3 +578,16 @@ document.addEventListener("DOMContentLoaded", () => {
     loadTasks();
 
 });
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker
+            .register("./service-worker.js")
+            .then(() => {
+                console.log("Day Tracker offline support enabled!");
+            })
+            .catch(error => {
+                console.error("Service Worker registration failed:", error);
+            });
+    });
+}
