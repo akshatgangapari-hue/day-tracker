@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "day-tracker-v2";
+const CACHE_NAME = "day-tracker-v3";
 
 const APP_FILES = [
     "./",
