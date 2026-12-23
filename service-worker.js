@@ -7,6 +7,7 @@ const APP_FILES = [
     "./style.css",
     "./script.js",
     "./manifest.json",
+    "./privacy-policy.html",
 
     "./icons/icon-192.png",
     "./icons/icon-512.png",
