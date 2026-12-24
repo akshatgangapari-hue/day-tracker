@@ -60,6 +60,16 @@ document.addEventListener("DOMContentLoaded", () => {
     let editingTaskId = null;
     let selectedTaskId = null;
 
+    function getTodayDateKey() {
+
+        const date = new Date();
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
 
     function getTasks() {
 
@@ -70,11 +80,34 @@ document.addEventListener("DOMContentLoaded", () => {
             return [];
         }
 
+        let tasks;
+
         try {
-            return JSON.parse(savedTasks);
+            tasks = JSON.parse(savedTasks);
         } catch (error) {
             return [];
         }
+
+        if (!Array.isArray(tasks)) {
+            return [];
+        }
+
+        let migrated = false;
+        const today = getTodayDateKey();
+        const datedTasks = tasks.map(task => {
+            if (task.date) {
+                return task;
+            }
+
+            migrated = true;
+            return { ...task, date: today };
+        });
+
+        if (migrated) {
+            saveTasks(datedTasks);
+        }
+
+        return datedTasks;
     }
 
 
@@ -93,11 +126,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateProgress() {
 
-        const tasks = getTasks();
+        const todayTasks = getTasks().filter(
+            task => task.date === getTodayDateKey()
+        );
 
-        const total = tasks.length;
+        const total = todayTasks.length;
 
-        const completed = tasks.filter(
+        const completed = todayTasks.filter(
             task => task.completed
         ).length;
 
@@ -283,7 +318,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 name: name,
                 time: time,
                 category: category,
-                completed: false
+                completed: false,
+                date: getTodayDateKey()
             };
 
             tasks.push(newTaskData);
@@ -490,7 +526,10 @@ document.addEventListener("DOMContentLoaded", () => {
             task.remove();
         });
 
-        const savedTasks = getTasks();
+        const today = getTodayDateKey();
+        const savedTasks = getTasks().filter(
+            task => task.date === today
+        );
 
         savedTasks.forEach(task => {
             createTask(task);
