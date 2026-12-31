@@ -2,21 +2,59 @@
 <html lang="en">
 
 <head>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#36CFC9">
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Day Tracker</title>
 
+    <meta name="theme-color" content="#080D10">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
+    <style>
+    .app {
+        opacity: 0;
+        visibility: hidden;
+    }
+    </style>
 </head>
 
+<body>
 
+    <!-- SIGNATURE OPENING -->
+    <div class="opening-screen" id="openingScreen">
+
+        <div class="opening-calendar">
+
+            <div class="calendar-weekdays">
+                <span>M</span><span>T</span><span>W</span>
+                <span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+
+            <div class="calendar-dates">
+                <span class="tick-date">1</span>
+<span class="tick-date">2</span>
+<span class="tick-date">3</span>
+<span class="tick-date">4</span>
+                <span>5</span><span>6</span><span>7</span>
+                <span>8</span><span>9</span><span>10</span>
+                <span>11</span><span>12</span><span>13</span><span>14</span>
+                <span>15</span><span>16</span><span>17</span><span>18</span>
+                <span>19</span><span>20</span><span>21</span><span>22</span>
+                <span>23</span><span>24</span><span>25</span><span>26</span>
+                <span>27</span><span>28</span>
+            </div>
+        </div>
+
+        <img
+            src="icons/icon-512.png"
+            class="opening-logo"
+            alt="Day Tracker">
+        </div>
+
+
+    <!-- MAIN DAILY TASKS PAGE -->
     <main class="app">
 
-        <!-- HEADER -->
         <header>
             <p class="greeting">Stay Consistent</p>
 
@@ -27,8 +65,6 @@
             </p>
         </header>
 
-
-        <!-- PROGRESS -->
         <section class="progress-card">
 
             <div class="progress-info">
@@ -42,8 +78,6 @@
 
         </section>
 
-
-        <!-- TASKS -->
         <section class="tasks">
 
             <div class="section-title">
@@ -51,12 +85,8 @@
                 <span>0/0</span>
             </div>
 
-            <!-- Tasks will appear here automatically -->
-
         </section>
 
-
-        <!-- ADD TASK BUTTON -->
         <button class="add-task" id="addTaskButton">
             + Add Task
         </button>
@@ -73,48 +103,33 @@
 
                 <h2 id="modalTitle">Add Task</h2>
 
-                <button
-                    class="close-modal"
-                    id="closeModal"
-                    type="button">
+                <button class="close-modal" id="closeModal" type="button">
                     ×
                 </button>
 
             </div>
 
             <label for="taskName">Task name</label>
-
-            <input
-                type="text"
-                id="taskName"
+            <input type="text" id="taskName"
                 placeholder="What do you want to do?">
 
             <label for="taskTime">Time</label>
-
-            <input
-                type="time"
-                id="taskTime">
+            <input type="time" id="taskTime">
 
             <label for="taskCategory">Category</label>
 
             <select id="taskCategory">
-
                 <option value="Study">Study</option>
                 <option value="Skills">Skills</option>
                 <option value="Health">Health</option>
                 <option value="Personal">Personal</option>
-
             </select>
 
-            <button
-                class="confirm-task"
-                id="confirmTask"
-                type="button">
+            <button class="confirm-task" id="confirmTask" type="button">
                 Add Task
             </button>
 
         </div>
-
     </div>
 
 
@@ -126,36 +141,24 @@
             <div class="action-menu-header">
                 <h3>Task Options</h3>
 
-                <button
-                    class="close-action-menu"
-                    id="closeActionMenu"
-                    type="button">
+                <button class="close-action-menu"
+                    id="closeActionMenu" type="button">
                     ×
                 </button>
             </div>
 
-            <button
-                class="action-option"
-                id="editTaskButton"
-                type="button">
-
+            <button class="action-option" id="editTaskButton" type="button">
                 <span>✎</span>
                 Edit Task
-
             </button>
 
-            <button
-                class="action-option delete-option"
-                id="deleteTaskButton"
-                type="button">
-
+            <button class="action-option delete-option"
+                id="deleteTaskButton" type="button">
                 <span>⌫</span>
                 Delete Task
-
             </button>
 
         </div>
-
     </div>
 
 
@@ -174,60 +177,51 @@
 
             <div class="delete-buttons">
 
-                <button
-                    id="cancelDelete"
-                    type="button">
+                <button id="cancelDelete" type="button">
                     Cancel
                 </button>
 
-                <button
-                    id="confirmDelete"
-                    type="button">
+                <button id="confirmDelete" type="button">
                     Delete
                 </button>
 
             </div>
-
         </div>
-
     </div>
 
 
+    <!-- NAVIGATION -->
+    <a href="Habits/habits.html" style="
+        display:block;
+        margin:20px auto;
+        padding:15px;
+        background:#36CFC9;
+        color:#080D10;
+        text-align:center;
+        text-decoration:none;
+        font-weight:bold;
+        border-radius:14px;
+        max-width:400px;">
+        Open Habit Tracker
+    </a>
+
+    <a href="Settings/settings.html" style="
+        display:block;
+        margin:15px auto;
+        padding:14px;
+        background:#121E23;
+        color:#36CFC9;
+        text-align:center;
+        text-decoration:none;
+        font-weight:bold;
+        border:1px solid #26383E;
+        border-radius:14px;
+        max-width:400px;">
+        ⚙ Settings
+    </a>
+
+
     <script src="script.js"></script>
-<a href="Habits/habits.html" style="
-    display: block;
-    margin: 20px auto;
-    padding: 15px;
-    background: #36CFC9;
-    color: #080D10;
-    text-align: center;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 14px;
-    max-width: 400px;
-">
-     Open Habit Tracker
-</a>
-<body>
- <a href="Settings/settings.html"style="
-    display: block;
-    margin: 15px auto;
-    padding: 14px;
-    background: #121E23;
-    color: #36CFC9;
-    text-align: center;
-    text-decoration: none;
-    font-weight: bold;
-    border: 1px solid #26383E;
-    border-radius: 14px;
-    max-width: 400px;
-">
-    ⚙ Settings
- </a> 
-  
+
 </body>
 </html>
-
-
-
-      
