@@ -1,4 +1,3 @@
-
 /* =========================
    DAY TRACKER - DESIGN SYSTEM
 ========================= */
@@ -502,6 +501,254 @@ h1 {
     .task {
         padding: 14px;
         gap: 10px;
+    }
+}
+
+/* =================================
+   DAY TRACKER SIGNATURE OPENING V2
+================================= */
+
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #080D10;
+    animation: openingFade 0.7s ease 4.7s forwards;
+}
+
+.opening-screen::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(54, 207, 201, 0.09);
+    filter: blur(90px);
+}
+
+.opening-calendar {
+    position: relative;
+    z-index: 1;
+    width: 290px;
+    padding: 24px 20px;
+    border: 1px solid #26383E;
+    border-radius: 20px;
+    background: #121E23;
+    opacity: 0;
+    transform: scale(0.92);
+    animation: calendarSequence 4.3s ease 0.2s forwards;
+}
+
+.calendar-weekdays,
+.calendar-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px 6px;
+    text-align: center;
+}
+
+.calendar-weekdays {
+    margin-bottom: 18px;
+    color: #91A3AA;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.calendar-dates span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    margin: auto;
+    border-radius: 50%;
+    background: #26383E;
+    color: #91A3AA;
+    font-size: 10px;
+}
+
+.opening-ticks {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transform: translate(-50%, -50%);
+}
+
+.opening-ticks span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(54, 207, 201, 0.18);
+    color: #36CFC9;
+    font-size: 20px;
+    font-weight: 700;
+    opacity: 0;
+    transform: scale(0.5);
+    animation: tickReveal 0.35s ease forwards;
+}
+
+.opening-ticks span:nth-child(1) {
+    animation-delay: 1.1s;
+}
+
+.opening-ticks span:nth-child(2) {
+    animation-delay: 1.45s;
+}
+
+.opening-ticks span:nth-child(3) {
+    animation-delay: 1.8s;
+}
+
+.opening-ticks span:nth-child(4) {
+    animation-delay: 2.15s;
+}
+
+/* Logo stays in front of calendar and ticks */
+.opening-logo {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 50%;
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    border-radius: 20px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.75);
+
+    animation:
+        logoReveal 0.8s ease 2.65s forwards,
+        logoFade 0.45s ease 4s forwards;
+}
+
+
+@keyframes calendarSequence {
+    0% {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    15% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    78% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+
+@keyframes tickReveal {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.75);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+@keyframes logoFade {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes openingFade {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* TICKS ON CALENDAR DATES 1, 2, 3, 4 */
+
+.calendar-dates .tick-date {
+    position: relative;
+    animation: dateNumberFade 0.3s ease forwards;
+}
+
+.calendar-dates .tick-date::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1B494A;
+    color: #36CFC9;
+    font-size: 16px;
+    font-weight: 800;
+    opacity: 0;
+transform: scale(0.5);
+animation: dateTickReveal 0.35s ease forwards;
+}
+
+.calendar-dates .tick-date:nth-child(1)::after {
+    animation-delay: 1.1s;
+}
+
+.calendar-dates .tick-date:nth-child(2)::after {
+    animation-delay: 1.55s;
+}
+
+.calendar-dates .tick-date:nth-child(3)::after {
+    animation-delay: 2s;
+}
+
+.calendar-dates .tick-date:nth-child(4)::after {
+    animation-delay: 2.45s;
+}
+
+@keyframes dateTickReveal {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes dateNumberFade {
+    to {
+        color: transparent;
+    }
+}
+
+/* MAIN SCREEN REVEAL AFTER SIGNATURE OPENING */
+
+ .app {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.app.app-visible {
+    animation: appReveal 0.5s ease forwards;
+}
+
+@keyframes appReveal {
+    to {
+        opacity: 1;
+        visibility: visible;
     }
 }
 
