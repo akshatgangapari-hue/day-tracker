@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // =========================
@@ -570,14 +569,29 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-
     // =========================
     // START APP
     // =========================
 
     loadTasks();
+  
+    // Day Tracker signature opening
+    const openingScreen = document.getElementById("openingScreen");
+
+    if (openingScreen) {
+        openingScreen.addEventListener("animationend", function (event) {
+            if (event.animationName === "openingFade") {
+                openingScreen.remove();
+
+document.querySelector(".app").classList.add("app-visible");
+            }
+        });
+    }
+
 
 });
+
+
 
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -591,3 +605,4 @@ if ("serviceWorker" in navigator) {
             });
     });
 }
+
